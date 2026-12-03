@@ -13,11 +13,7 @@ def cupos_disponibles(self):
     ocupados = sum(i.cantidad for i in self.inscripciones.all())
     return self.cupos - ocupados
 class Inscripcion(models.Model):
-    evento = models.ForeignKey(
-    Evento,
-    on_delete=models.CASCADE,
-    related_name="inscripciones",
-    )
+    evento = models.ForeignKey(Evento,on_delete=models.CASCADE,related_name="inscripciones",)
     nombre = models.CharField(max_length=120)
     correo = models.EmailField()
     cantidad = models.PositiveIntegerField(default=1)
